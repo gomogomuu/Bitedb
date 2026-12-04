@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/*
+  BiteDB — an editorial recipe journal.
+  Warm paper base, ink brown text, sage/herb greens as the workhorse accents,
+  raspberry pink reserved as the signature accent only.
+  Fonts: Fraunces (editorial serif display) + Work Sans (humanist sans body).
+*/
+@theme {
+  /* Paper & surfaces */
+  --color-paper: #faf6ef;
+  --color-cream: #fffdf9;
+  --color-stone-soft: #ece4d7;
+
+  /* Ink / text */
+  --color-ink: #2c2622;
+  --color-ink-soft: #6b6058;
+  --color-stone: #b7ab9c;
+
+  /* Greens (primary accents) */
+  --color-sage: #8da98c;
+  --color-herb: #4f6a4a;
+  --color-sage-tint: #e7eee1;
+
+  /* Raspberry pink (signature accent) + soft pinks for the home page */
+  --color-rasp: #c25b72;
+  --color-rasp-deep: #a8455c;
+  --color-rasp-tint: #f6e4e8;
+  --color-blush: #fceef1;
+  --color-petal: #f3cdd6;
+
+  /* Fonts */
+  --font-logo: "Pacifico", cursive;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Work Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+
+/* Editorial section label — small, tracked-out, herb green. */
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-herb);
+}
