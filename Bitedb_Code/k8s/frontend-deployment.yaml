@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bitedb-frontend
+  namespace: default
+  labels:
+    app: bitedb-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bitedb-frontend
+  template:
+    metadata:
+      labels:
+        app: bitedb-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: 27002210434acr.azurecr.io/bitedb-frontend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bitedb-frontend-service
+  namespace: default
+spec:
+  type: ClusterIP
+  selector:
+    app: bitedb-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP

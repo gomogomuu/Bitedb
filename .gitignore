@@ -1,1 +1,7 @@
-"*.pdf" 
+*.pdf
+*.docx
+node_modules/
+dist/
+.env
+backend/bitedb
+backend/bitedb.exe
