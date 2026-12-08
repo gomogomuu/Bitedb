@@ -5,3 +5,9 @@ dist/
 .env
 backend/bitedb
 backend/bitedb.exe
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
