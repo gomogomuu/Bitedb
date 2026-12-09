@@ -2,6 +2,8 @@ variable "aks_vm_size" {
   type = string
 }
 
+data "azurerm_client_config" "current" {}
+
 resource "azurerm_user_assigned_identity" "aks" {
   name                = "${var.nim}-aks-identity"
   location            = azurerm_resource_group.bitedb.location
@@ -32,6 +34,11 @@ resource "azurerm_kubernetes_cluster" "bitedb" {
   identity {
     type         = "UserAssigned"
     identity_ids = [azurerm_user_assigned_identity.aks.id]
+  }
+
+  azure_active_directory_role_based_access_control {
+    tenant_id          = data.azurerm_client_config.current.tenant_id
+    azure_rbac_enabled = true
   }
 
   network_profile {
