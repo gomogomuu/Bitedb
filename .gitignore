@@ -11,3 +11,4 @@ backend/bitedb.exe
 *.tfvars
 *.tfvars.json
 *.tfplan
+/terraform/tfplan
