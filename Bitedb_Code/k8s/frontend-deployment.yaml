@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: 27002210434acr.azurecr.io/bitedb-frontend:latest
+        image: 2802495032acr.azurecr.io/bitedb-frontend:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 80
